@@ -1,50 +1,92 @@
-# Welcome to your Expo app 👋
+# VibeMap
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+VibeMap is an Expo + React Native app for discovering local culture spots with a map-first experience.
 
-## Get started
+## Highlights
+
+- Live map UI with interactive place pins
+- Interest-based filtering
+- Route planner (start to destination)
+- Along-route recommendations
+- Travel popups for famous vs undiscovered nearby places
+- Expo Go compatible mobile workflow
+
+## Tech Stack
+
+- Expo Router
+- React Native
+- react-native-maps
+- Zustand (state)
+- TypeScript
+
+## Quick Start
 
 1. Install dependencies
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Create local environment file
 
-## Learn more
+```bash
+copy .env.example .env.local
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3. Fill required env values in `.env.local`
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- `EXPO_PUBLIC_MAPMYINDIA_TILE_URL_TEMPLATE`
+- `EXPO_PUBLIC_DIRECTIONS_URL_TEMPLATE` (optional but recommended)
 
-## Join the community
+4. Start the app
 
-Join our community of developers creating universal apps.
+```bash
+npx expo start --clear --tunnel
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+5. Open on phone
+
+- Install Expo Go
+- Scan the QR from terminal/browser
+
+## Environment Variables
+
+This project keeps secrets out of git.
+
+- Use `.env.local` for your local values (ignored by git)
+- Use `.env.example` as the safe template
+- Never commit real API keys or tokens
+
+## Screenshots
+
+Add app screenshots here to showcase the project:
+
+- Map screen
+- Route planner open state
+- Bottom sheet places
+- Detail screen
+
+Example markdown after uploading images to the repo:
+
+```md
+![Map Screen](assets/screenshots/map-screen.png)
+![Route Planner](assets/screenshots/route-planner.png)
+![Bottom Sheet](assets/screenshots/bottom-sheet.png)
+![Detail Screen](assets/screenshots/detail-screen.png)
+```
+
+## Scripts
+
+```bash
+npm run start
+npm run android
+npm run ios
+npm run web
+npm run lint
+```
+
+## Repository Safety
+
+- `.env.local` is ignored
+- `.env.example` is committed as template only
+- No production credentials should be pushed

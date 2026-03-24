@@ -1302,7 +1302,9 @@ export function MapScreen() {
                     <Text style={styles.searchResultName}>
                       Use my current location
                     </Text>
-                    <Text style={styles.searchResultMeta}>Live GPS position</Text>
+                    <Text style={styles.searchResultMeta}>
+                      Live GPS position
+                    </Text>
                   </Pressable>
                   {startSearchPlaces.map((place) => (
                     <Pressable

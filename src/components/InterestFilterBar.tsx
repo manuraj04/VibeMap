@@ -1,6 +1,6 @@
-import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 
-import { CATEGORIES, Category } from '@/src/types/models';
+import { CATEGORIES, Category } from "@/src/types/models";
 
 type Props = {
   selected: Category[];
@@ -8,12 +8,16 @@ type Props = {
 };
 
 function formatLabel(value: string) {
-  return value.replace('_', ' ');
+  return value.replace("_", " ");
 }
 
 export function InterestFilterBar({ selected, onToggle }: Props) {
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.row}
+    >
       {CATEGORIES.map((category) => {
         const isActive = selected.includes(category);
 
@@ -21,8 +25,11 @@ export function InterestFilterBar({ selected, onToggle }: Props) {
           <Pressable
             key={category}
             onPress={() => onToggle(category)}
-            style={[styles.pill, isActive && styles.activePill]}>
-            <Text style={[styles.pillText, isActive && styles.activePillText]}>{formatLabel(category)}</Text>
+            style={[styles.pill, isActive && styles.activePill]}
+          >
+            <Text style={[styles.pillText, isActive && styles.activePillText]}>
+              {formatLabel(category)}
+            </Text>
           </Pressable>
         );
       })}
@@ -36,24 +43,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   pill: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#D4D9E2',
+    backgroundColor: "#FFFFFF",
+    borderColor: "#D4D9E2",
     borderRadius: 999,
     borderWidth: 1,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
   activePill: {
-    backgroundColor: '#D9F3FF',
-    borderColor: '#0E7490',
+    backgroundColor: "#D9F3FF",
+    borderColor: "#0E7490",
   },
   pillText: {
-    color: '#374151',
+    color: "#374151",
     fontSize: 13,
-    fontWeight: '600',
-    textTransform: 'capitalize',
+    fontWeight: "600",
+    textTransform: "capitalize",
   },
   activePillText: {
-    color: '#0E7490',
+    color: "#0E7490",
   },
 });

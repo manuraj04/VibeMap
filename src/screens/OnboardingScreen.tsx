@@ -15,7 +15,7 @@ export function OnboardingScreen() {
   const locationMode = useVibeStore((state) => state.locationMode);
   const existing = useVibeStore((state) => state.selectedCategories);
   const completeOnboarding = useVibeStore((state) => state.completeOnboarding);
-  console.log('OnboardingScreen mounted', {
+  console.log("OnboardingScreen mounted", {
     selectedCity,
     locationMode,
     categoriesCount: existing?.length,
